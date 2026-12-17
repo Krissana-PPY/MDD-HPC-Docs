@@ -1,111 +1,40 @@
-# ODT-HPC Docs
+# MDD HPC Docs
 
-เว็บแอปพลิเคชันคู่มือการใช้งานระบบ HPC (High-Performance Computing) พัฒนาด้วย Next.js + Tailwind CSS รองรับทั้ง Desktop และ Mobile
+User guide for the KKU HPC cluster, in Thai (default) and English. A SvelteKit single-page app (nginx) in front of a small Fastify
+backend that renders the Markdown in `content/`.
 
----
+## Run
 
-## ภาพรวมโปรเจกต์
+```sh
+docker compose up -d --build      # then open http://127.0.0.1:8650
+```
 
-| รายการ | รายละเอียด |
+Real addresses go in a git-ignored `.env` next to `compose.yaml`:
+
+```
+PORTAL_URL=https://mdd-hpc.kku.ac.th
+RSTUDIO_URL=https://...        # the default is a placeholder; set the real address before publishing
+```
+
+TLS is the job of the university reverse proxy; the stack listens on `127.0.0.1:8650` only.
+
+## Edit content
+
+- Pages are `content/th/<slug>.md` and `content/en/<slug>.md`; both languages must exist for every page.
+- Every page must be listed in `content/nav.json` (the backend refuses to start with an unlisted file). Menu groups start folded.
+- Tokens: `%SSH_HOST%`, `%PORTAL%`, `%PORTAL_HOST%`, `%RSTUDIO%`, `%RSTUDIO_HOST%`, `%REQUEST_ACCOUNT%`, `%REQUEST_MORE%`.
+- Boxes: `:::note|tip|caution|danger|tryit Title` … `:::`; widgets: `::builder`, `::jobflow`, `::scratchflow`, `::jobstates`, `::arrayflow`, `::mpiflow`.
+- A ```` ```bash lab ```` block is run by the lab test. Explain every line (inline `# comment`, or a table after the block). Never put a comment after `#!/bin/bash`.
+- The ready-made AI prompt (`content/*/ai/prompt.md`) is public text: no private addresses, no secrets, no e-mail addresses. The text block must be identical in both languages.
+
+## Test
+
+| Command | What it checks |
 |---|---|
-| Framework | Next.js (App Router) |
-| Styling | Tailwind CSS |
-| Language | TypeScript |
-| Deploy | Docker + Nginx |
-| HPC Platform | Slurm Workload Manager |
-| Version | 1.3 Test beta |
-| ปรับปรุงล่าสุด | มิถุนายน 2569 |
+| `sh tests/run-labs.sh` | Every `bash lab` block runs against Slurm stubs; `#!/bin/bash` scripts pass `bash -n` |
+| backend `npx vitest run` (in `backend/`) | Pages render, links and anchors resolve, th/en pages match, nothing private in the content, AI prompt rules |
+| frontend tests | Run during `docker compose build` |
+| `sh tests/run-browser.sh` | Real browser (Playwright): every page in both languages, widgets, search, copy button, phone layout |
+| `sh tests/run-devices.sh` | 14 device profiles × 2 languages × every page (slow, over 10 minutes) |
 
----
-
-## โครงสร้างโปรเจกต์
-
-```
-ODT-HPC-Docs/
-├── hpc-docs/                  # Next.js Application
-│   ├── app/                   # App Router pages
-│   │   ├── page.tsx           # หน้าแรก (ภาพรวมระบบ)
-│   │   ├── quick-start/       # เริ่มต้นใช้งานด่วน
-│   │   ├── software/          # รายการซอฟต์แวร์ที่ติดตั้ง
-│   │   ├── software-guides/   # คู่มือการใช้งานซอฟต์แวร์
-│   │   ├── slurm-commands/    # คำสั่ง Slurm + การจัดการงาน
-│   │   ├── job-submission/    # การส่งงาน (รวม /scratch)
-│   │   ├── scratch/           # /scratch (backward compat)
-│   │   ├── job-management/    # การจัดการงาน (backward compat)
-│   │   ├── examples/          # ตัวอย่างสคริปต์
-│   │   └── prompts/           # Prompt AI helper
-│   ├── components/
-│   │   ├── Navbar.tsx         # Navigation bar (gradient orange→yellow)
-│   │   ├── Sidebar.tsx        # Sidebar แบบ grouped (4 กลุ่ม)
-│   │   ├── CodeBlock.tsx      # Syntax-highlighted code blocks
-│   │   └── ZoomableImage.tsx  # Clickable zoom modal for images
-│   ├── lib/
-│   │   └── utils.ts
-│   ├── styles/
-│   │   └── globals.css
-│   ├── public/
-│   │   └── images/
-│   ├── nginx/
-│   ├── Dockerfile
-│   ├── docker-compose.yml
-│   └── package.json
-├── image/
-└── README.md
-```
-
----
-
-## การรันโปรเจกต์
-
-### วิธีที่ 1: รันด้วย npm (Development)
-
-```bash
-cd hpc-docs
-npm install
-npm run dev
-```
-
-เปิดเบราว์เซอร์ที่ http://localhost:3000
-
-### วิธีที่ 2: Build แบบ Production
-
-```bash
-cd hpc-docs
-npm install
-npm run build
-npm start
-```
-
-### วิธีที่ 3: Docker (Production-ready)
-
-```bash
-cd hpc-docs
-docker-compose up -d
-```
-
----
-
-## หน้าต่างๆ ในระบบ
-
-| Path | หัวข้อ |
-|---|---|
-| `/` | บทนำและภาพรวมระบบ HPC |
-| `/quick-start` | เริ่มต้นใช้งานด่วน (OOD, JupyterHub, SSH) |
-| `/software` | รายการซอฟต์แวร์ที่ติดตั้ง |
-| `/software-guides` | คู่มือการใช้งาน (Miniconda, Apptainer, Nextflow, Dorado, RStudio) |
-| `/slurm-commands` | คำสั่ง Slurm + การจัดการงาน (รวมกัน) |
-| `/job-submission` | การส่งงาน (Batch, Interactive, GPU, MPI, Array, Conda, Apptainer, Nextflow, RStudio, Dorado) |
-| `/examples` | ตัวอย่างสคริปต์ (Python CPU/GPU, Conda, Apptainer, Nextflow, Dorado) |
-| `/prompts` | Prompt AI สำหรับช่วยใช้งาน HPC (10 กลุ่ม แยก งานทั่วไป / ซอฟต์แวร์เฉพาะ) |
-
----
-
-## ลิงก์สำหรับ Docs
-
-| ช่องทาง | URL |
-|---|---|
-| คู่มือการใช้งาน (Docs) | https://odt-hpc-docs.kku.ac.th |
-| ขอใช้บริการ HPC Server | https://kku.world/4rql5x |
-| ขอโปรแกรม / ขอเพิ่มพื้นที่ | https://kku.world/sbqzt4 |
-
----
+Screenshots from the browser tests land in `tests/shots/` (git-ignored).

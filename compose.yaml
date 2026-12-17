@@ -1,0 +1,35 @@
+# KKU HPC Docs: SvelteKit frontend (nginx) + Node.js/Fastify backend (serves the Markdown in content/).
+# Open http://127.0.0.1:8650 . TLS is the university reverse proxy's job. Real addresses go in .env (git-ignored):
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      SSH_HOST: ${SSH_HOST:-odt-hpc-cn.kku.ac.th}
+      PORTAL_URL: ${PORTAL_URL:-https://mdd-hpc.kku.ac.th}
+      RSTUDIO_URL: ${RSTUDIO_URL:-https://rstudio.example.org}
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8650:8080"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped

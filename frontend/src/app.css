@@ -1,0 +1,133 @@
+/* KKU HPC Docs: the same cool, quiet palette as the portal (blue accent, white cards), the brand orange only in the name,
+   a warm "gold" for the try-it boxes and cautions, dark code blocks. Dark values follow the portal's dark theme. */
+:root {
+  color-scheme: light;
+  --bg: #f7f9fc;
+  --surface: #ffffff;
+  --surface-2: #eef2f8;
+  --border: #e3e8f0;
+  --text: #16202e;
+  --muted: #5c6878;
+  --accent: #1f4fbf;
+  --accent-strong: #173a8f;
+  --accent-soft: #eaf0fb;
+  --accent-line: #cbd8f2;
+  --link: #1f4fbf;
+  --gold: #b58a3c;
+  --gold-soft: #f6ecd7;
+  --gold-text: #8a5a0b;
+  --ok: #2f6b4a;
+  --danger: #9b2c1f;
+  --code-bg: #16202e;
+  --code-head: #1f2a3b;
+  --code-text: #e6ebf5;
+  --inline-bg: #eaf0fb;
+  --inline-text: #173a8f;
+  --hero-grad: linear-gradient(120deg, #173a8f 0%, #1f4fbf 60%, #3b6fe0 100%);
+  --shadow: 0 1px 2px rgba(22, 32, 46, 0.06), 0 4px 14px rgba(22, 32, 46, 0.05);
+  --sidebar-w: 292px;
+  --font: "Noto Sans Thai", system-ui, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1116;
+  --surface: #151a22;
+  --surface-2: #1b212b;
+  --border: #242c38;
+  --text: #e8edf5;
+  --muted: #96a1b3;
+  --accent: #4f7deb;
+  --accent-strong: #9db8ff;
+  --accent-soft: #1b2740;
+  --accent-line: #2a3a60;
+  --link: #8fb0ff;
+  --gold: #d6a94f;
+  --gold-soft: #3a2f17;
+  --gold-text: #e3b65e;
+  --ok: #5cc08a;
+  --danger: #ff8f7c;
+  --code-bg: #0b0e13;
+  --code-head: #151a22;
+  --code-text: #e6ebf5;
+  --inline-bg: #1b2740;
+  --inline-text: #b9ccff;
+  --hero-grad: linear-gradient(120deg, #11245a 0%, #1a3a8e 60%, #2a56c7 100%);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 76px; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 16px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
+a { color: var(--link); }
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+/* ------- rendered Markdown (the server sends HTML; these rules style it) ------- */
+.prose { min-width: 0; }
+.prose h2 { font-size: 1.5rem; line-height: 1.4; margin: 2.4rem 0 0.8rem; padding-top: 0.4rem; display: flex; align-items: baseline; gap: 0.5rem; }
+.prose h2::before { content: "#"; color: var(--accent); font-weight: 700; }
+.prose h3 { font-size: 1.15rem; margin: 1.8rem 0 0.5rem; }
+.prose p { margin: 0.8rem 0; }
+.prose ul, .prose ol { padding-left: 1.5rem; margin: 0.8rem 0; }
+.prose li { margin: 0.35rem 0; }
+.prose li > p { margin: 0.3rem 0; }
+.prose strong { font-weight: 600; }
+.prose :not(pre) > code { font-family: var(--mono); font-size: 0.86em; background: var(--inline-bg); color: var(--inline-text); padding: 0.12em 0.4em; border-radius: 6px; word-break: break-word; }
+.prose img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); margin: 0.8rem 0; }
+.prose hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+
+.table-wrap { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.prose table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+.prose th { text-align: left; background: var(--surface-2); font-weight: 600; white-space: nowrap; }
+.prose th, .prose td { padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+.prose tr:last-child td { border-bottom: 0; }
+.prose td code { white-space: nowrap; }
+
+.code { margin: 1rem 0; border-radius: 12px; overflow: hidden; background: var(--code-bg); box-shadow: var(--shadow); }
+.code-head { display: flex; justify-content: space-between; align-items: center; background: var(--code-head); color: #9aa8c2; font-family: var(--mono); font-size: 0.75rem; padding: 0.3rem 0.5rem 0.3rem 1rem; min-height: 2rem; }
+.code-head .actions { display: flex; gap: 0.4rem; }
+.code-head .copy { background: transparent; color: #cfd8ec; border: 1px solid #3a475f; border-radius: 6px; padding: 0.15rem 0.6rem; cursor: pointer; font-size: 0.75rem; }
+.code-head .copy:hover { background: #2c3850; }
+.code-head .copy.done { color: #8fe0ac; border-color: #3f7a55; }
+.code pre { margin: 0; padding: 1rem 1.1rem; overflow-x: auto; color: var(--code-text); font-family: var(--mono); font-size: 0.86rem; line-height: 1.7; }
+.code code { font-family: inherit; background: none; padding: 0; }
+.hljs-comment, .hljs-quote { color: #7f8fae; }
+.hljs-keyword, .hljs-built_in, .hljs-selector-tag { color: #f2a66b; }
+.hljs-string, .hljs-regexp { color: #9fd69c; }
+.hljs-number, .hljs-literal, .hljs-variable, .hljs-template-variable { color: #8ec5f5; }
+.hljs-meta, .hljs-title, .hljs-attr, .hljs-function { color: #f5d27a; }
+
+.callout { margin: 1.2rem 0; padding: 0.7rem 1.1rem 0.8rem; border-radius: 12px; border: 1px solid var(--border); border-left: 5px solid var(--accent); background: var(--surface); }
+.callout > p { margin: 0.3rem 0; }
+.callout .callout-title { font-weight: 700; margin-bottom: 0.2rem; }
+.callout.note { border-left-color: var(--accent); background: var(--accent-soft); }
+.callout.tip { border-left-color: var(--ok); }
+.callout.caution { border-left-color: var(--gold); background: var(--gold-soft); }
+.callout.caution .callout-title { color: var(--gold-text); }
+.callout.danger { border-left-color: var(--danger); }
+
+.tryit { margin: 1.8rem 0; border: 2px solid var(--gold); border-radius: 14px; background: var(--surface); padding: 0 1.2rem 0.6rem; }
+.tryit-title { margin: 0 -1.2rem 1rem; padding: 0.55rem 1.2rem; background: var(--gold-soft); color: var(--gold-text); font-weight: 700; border-radius: 11px 11px 0 0; border-bottom: 1px solid var(--gold); }
+.tryit-title::before { content: "▶  "; font-size: 0.8em; }
+.tryit > ol { list-style: none; counter-reset: step; padding-left: 0; }
+.tryit > ol > li { counter-increment: step; position: relative; padding-left: 2.6rem; margin: 1.1rem 0; }
+.tryit > ol > li::before { content: counter(step); position: absolute; left: 0; top: 0.1rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.85rem; display: grid; place-items: center; }
+
+/* job-script builder */
+.builder { margin: 1.2rem 0; padding: 1.2rem; background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; display: grid; gap: 1rem; }
+.builder .fields { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.builder label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.9rem; font-weight: 600; }
+.builder input, .builder select { padding: 0.55rem 0.7rem; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; }
+.builder .warn { color: var(--gold-text); font-weight: 600; font-size: 0.92rem; }
+.builder .primary { justify-self: start; padding: 0.55rem 1.2rem; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 700; cursor: pointer; }
+.builder .primary:hover { background: var(--accent-strong); }
+:root[data-theme="dark"] .builder .primary:hover { background: #3a66cc; }
+
+/* software catalogue: every group table has the same four columns, so the groups line up */
+.catalog h3 { margin: 1.6rem 0 0.5rem; font-size: 1.05rem; color: var(--accent-strong); }
+.catalog .table-wrap table { table-layout: fixed; width: 100%; min-width: 38rem; }
+.catalog th:nth-child(1), .catalog td:nth-child(1) { width: 25%; font-weight: 600; }
+.catalog th:nth-child(2), .catalog td:nth-child(2) { width: 17%; }
+.catalog th:nth-child(3), .catalog td:nth-child(3) { width: 38%; }
+.catalog th:nth-child(4), .catalog td:nth-child(4) { width: 20%; }

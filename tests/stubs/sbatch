@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Test stand-in for sbatch: runs the script right away with SLURM_* set, honours --output, --array and %x %j %A %a.
+It only checks that the examples' shell logic and file names work; it is not Slurm."""
+import os, re, subprocess, sys
+
+args = sys.argv[1:]
+parsable = '--parsable' in args
+script = [a for a in args if not a.startswith('-')][-1]
+text = open(script, encoding='utf8').read().splitlines()
+opts = {}
+for line in text[1:]:
+    if line.startswith('#SBATCH'):
+        m = re.match(r'#SBATCH\s+--([\w-]+)=(\S+)', line)
+        if m:
+            opts[m.group(1)] = m.group(2)
+    elif line.strip() and not line.startswith('#'):
+        break
+
+state = os.path.join(os.environ['HOME'], '.jobid')
+jid = int(open(state).read()) + 1 if os.path.exists(state) else 1000
+open(state, 'w').write(str(jid))
+
+if 'array' in opts:
+    a = opts['array'].split('%')[0]
+    ids = list(range(int(a.split('-')[0]), int(a.split('-')[1]) + 1)) if '-' in a else [int(x) for x in a.split(',')]
+else:
+    ids = [None]
+
+name = opts.get('job-name', os.path.basename(script))
+for t in ids:
+    env = dict(os.environ, SLURM_JOB_ID=str(jid), SLURM_JOB_NAME=name, SLURM_SUBMIT_DIR=os.getcwd(),
+               SLURM_CPUS_PER_TASK=opts.get('cpus-per-task', '1'), SLURM_NTASKS=opts.get('ntasks', '1'))
+    if t is not None:
+        env['SLURM_ARRAY_TASK_ID'] = str(t)
+        env['SLURM_ARRAY_JOB_ID'] = str(jid)
+    out = opts.get('output', 'slurm-%j.out')
+    out = out.replace('%x', name).replace('%j', str(jid)).replace('%A', str(jid)).replace('%a', str(t))
+    with open(out, 'w', encoding='utf8') as f:
+        r = subprocess.run(['bash', script], env=env, stdout=f, stderr=subprocess.STDOUT)
+    if r.returncode:
+        sys.exit(f'job script failed with exit code {r.returncode}; see {out}')
+print(jid if parsable else f'Submitted batch job {jid}')

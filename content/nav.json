@@ -1,0 +1,58 @@
+{
+  "groups": [
+    { "label": "เริ่มต้นใช้งาน", "label_en": "Getting started", "icon": "bolt", "items": [
+      { "slug": "start/what-is-hpc", "icon": "book" },
+      { "slug": "start/access", "icon": "key" },
+      { "slug": "start/first-login", "icon": "terminal" },
+      { "slug": "start/first-job", "icon": "rocket" },
+      { "slug": "start/builder", "icon": "wand" }
+    ] },
+    { "label": "พื้นฐานที่ต้องรู้", "label_en": "Basics", "icon": "terminal", "items": [
+      { "slug": "basics/terminal", "icon": "terminal" },
+      { "slug": "basics/storage", "icon": "disk" }
+    ] },
+    { "label": "ส่งงานด้วย Slurm", "label_en": "Running jobs with Slurm", "icon": "send", "items": [
+      { "slug": "slurm/concepts", "icon": "book" },
+      { "slug": "slurm/job-script", "icon": "file" },
+      { "slug": "slurm/scratch", "icon": "bolt" },
+      { "slug": "slurm/commands", "icon": "terminal" },
+      { "slug": "slurm/interactive", "icon": "terminal" },
+      { "slug": "slurm/arrays", "icon": "layers" },
+      { "slug": "slurm/gpu", "icon": "chip" }
+    ] },
+    { "label": "ซอฟต์แวร์", "label_en": "Software", "icon": "box", "items": [
+      { "slug": "software/installed", "icon": "list" },
+      { "slug": "software/modules", "icon": "box" },
+      { "slug": "software/rstudio", "icon": "book" }
+    ] },
+    { "label": "คู่มือซอฟต์แวร์", "label_en": "Software guides", "icon": "book", "items": [
+      { "slug": "guide/python", "icon": "box" },
+      { "slug": "guide/r", "icon": "box" },
+      { "slug": "guide/julia", "icon": "box" },
+      { "slug": "guide/java", "icon": "box" },
+      { "slug": "guide/gcc", "icon": "terminal" },
+      { "slug": "guide/git", "icon": "layers" },
+      { "slug": "guide/conda", "icon": "box" },
+      { "slug": "guide/apptainer", "icon": "box" },
+      { "slug": "guide/nextflow", "icon": "layers" },
+      { "slug": "guide/mpi", "icon": "layers" },
+      { "slug": "guide/cuda", "icon": "chip" },
+      { "slug": "guide/dorado", "icon": "chip" }
+    ] },
+    { "label": "ย้ายข้อมูล", "label_en": "Moving data", "icon": "folder", "items": [
+      { "slug": "data/transfer", "icon": "folder" },
+      { "slug": "data/filezilla", "icon": "folder" },
+      { "slug": "data/mobaxterm", "icon": "terminal" }
+    ] },
+    { "label": "ใช้ร่วมกับ AI", "label_en": "Use with AI", "icon": "wand", "items": [
+      { "slug": "ai/prompt", "icon": "wand" }
+    ] },
+    { "label": "ขอความช่วยเหลือ", "label_en": "Help", "icon": "help", "items": [
+      { "slug": "help/labs", "icon": "rocket" },
+      { "slug": "help/troubleshooting", "icon": "help" },
+      { "slug": "help/cheatsheet", "icon": "list" },
+      { "slug": "help/glossary", "icon": "book" },
+      { "slug": "help/contact", "icon": "key" }
+    ] }
+  ]
+}
