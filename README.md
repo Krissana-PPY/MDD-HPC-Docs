@@ -38,3 +38,15 @@ TLS is the job of the university reverse proxy; the stack listens on `127.0.0.1:
 | `sh tests/run-devices.sh` | 14 device profiles × 2 languages × every page (slow, over 10 minutes) |
 
 Screenshots from the browser tests land in `tests/shots/` (git-ignored).
+
+## Production
+
+`compose.prod.yaml` adds a TLS container (port 443, certificate and key in `TLS_DIR` as `cert.pem` and `key.pem`) in front of the stack:
+GET/HEAD only, 20 requests/s per address on `/api/`, TLS 1.2/1.3. All containers run read-only with all capabilities dropped, memory and process limits.
+The site sends a Content-Security-Policy and the usual security headers (`frontend/security-headers.conf`).
+
+```sh
+TLS_DIR=/path/to/certs SSH_HOST=... docker compose -f compose.yaml -f compose.prod.yaml up -d --build
+```
+
+Update: `git pull`, then run the same command again. Roll back: `git checkout <earlier commit>` and run it again.
