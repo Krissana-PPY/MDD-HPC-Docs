@@ -70,17 +70,6 @@
   {#if ui.drawer}<button class="backdrop" aria-label={t("close_menu")} onclick={() => (ui.drawer = false)}></button>{/if}
   <aside class="side" class:open={ui.drawer} aria-label={t("menu")}>
     {#if site.cfg}
-      {#if labsItem}<a class="req lab" href={"/" + LABS} class:on={active === LABS}><Icon name="rocket" /><span><b>{labsItem.title}</b></span></a>{/if}
-      {#if helpGroup}
-        <div class="group pinned" aria-label={helpGroup.label}>
-          <div class="group-head"><Icon name={helpGroup.icon} /><span>{helpGroup.label}</span></div>
-          <ul>
-            {#each helpGroup.items as it (it.slug)}
-              <li><a href={"/" + it.slug} class:on={active === it.slug} aria-current={active === it.slug ? "page" : undefined}>{it.title}</a></li>
-            {/each}
-          </ul>
-        </div>
-      {/if}
       <div class="label">{t("req_label")}</div>
       <a class="req" href={site.cfg.requestAccount} target="_blank" rel="noopener"><Icon name="file" /><span><b>{t("req_account")}</b></span><Icon name="external" size={14} /></a>
       <a class="req" href={site.cfg.requestMore} target="_blank" rel="noopener"><Icon name="disk" /><span><b>{t("req_more")}</b></span><Icon name="external" size={14} /></a>
@@ -110,6 +99,19 @@
         </div>
       {/each}
       {#if site.failed}<p class="err">{t("menu_failed")}</p>{/if}
+      <div class="bottom">
+      {#if labsItem}<a class="req lab" href={"/" + LABS} class:on={active === LABS}><Icon name="rocket" /><span><b>{labsItem.title}</b></span></a>{/if}
+      {#if helpGroup}
+        <div class="group pinned" aria-label={helpGroup.label}>
+          <div class="group-head"><Icon name={helpGroup.icon} /><span>{helpGroup.label}</span></div>
+          <ul>
+            {#each helpGroup.items as it (it.slug)}
+              <li><a href={"/" + it.slug} class:on={active === it.slug} aria-current={active === it.slug ? "page" : undefined}>{it.title}</a></li>
+            {/each}
+          </ul>
+        </div>
+      {/if}
+      </div>
     </nav>
   </aside>
 
@@ -159,6 +161,7 @@
   nav { margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 0.6rem; }
   .group { margin: 0.2rem 0; }
   .group-head { width: 100%; display: flex; align-items: center; gap: 0.6rem; background: none; border: 0; padding: 0.55rem 0.6rem; border-radius: 8px; color: var(--text); font-weight: 600; font-size: 0.92rem; cursor: pointer; text-align: left; }
+  .bottom { margin-top: 0.8rem; padding-top: 0.7rem; border-top: 1px solid var(--border); }
   .pinned .group-head { cursor: default; }
   .group-head:hover { background: var(--surface-2); }
   .group-head span:nth-child(2) { flex: 1; }
