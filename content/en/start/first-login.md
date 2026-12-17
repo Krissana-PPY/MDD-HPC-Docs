@@ -11,6 +11,13 @@ description: Logging in to the portal and over SSH, and what you should see
 
 ![The Dashboard page after logging in](/img/portal-dashboard-v3.png)
 
+Other pages in the portal:
+
+- **Jobs** and **Cluster**: your job history with its output files, and the state of the queue and the nodes (with a "show why" button for pending jobs).
+- **Files**: upload, download, edit and move files in your home folder; a `.sh` script has a **Submit** button that sends it to Slurm as a job.
+- **Dashboard cards**: the size of your conda environments and of your container images (Apptainer), each with a list you can search.
+- **RStudio** and **JupyterHub**: open them from the Dashboard, no commands needed.
+
 The floating "Terminal" and "Recent jobs" windows (buttons at the bottom right, "Open terminal" and "Recent jobs") open on any page and can be dragged by their title bar.
 
 ## Option 2: SSH (terminal)
