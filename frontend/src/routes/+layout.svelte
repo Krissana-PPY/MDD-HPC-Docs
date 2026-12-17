@@ -13,9 +13,12 @@
   let { children } = $props();
   let opened = $state({}); // groups the reader unfolded (all start folded)
 
-  const AI = "ai/prompt"; // shown under the request links instead of as a folding group
-  const aiItem = $derived(site.nav.flatMap((g) => g.items).find((it) => it.slug === AI));
-  const groups = $derived(site.nav.filter((g) => !g.items.some((it) => it.slug === AI)));
+  const AI = "ai/prompt"; // AI prompt and labs are plain links in the side menu, not folding groups
+  const LABS = "labs";
+  const itemOf = (slug) => site.nav.flatMap((g) => g.items).find((it) => it.slug === slug);
+  const aiItem = $derived(itemOf(AI));
+  const labsItem = $derived(itemOf(LABS));
+  const groups = $derived(site.nav.filter((g) => !g.items.some((it) => it.slug === AI || it.slug === LABS)));
 
   const active = $derived(page.url.pathname.replace(/^\//, "").replace(/\/$/, ""));
 
@@ -66,6 +69,7 @@
   {#if ui.drawer}<button class="backdrop" aria-label={t("close_menu")} onclick={() => (ui.drawer = false)}></button>{/if}
   <aside class="side" class:open={ui.drawer} aria-label={t("menu")}>
     {#if site.cfg}
+      {#if labsItem}<a class="req lab" href={"/" + LABS} class:on={active === LABS}><Icon name="rocket" /><span><b>{labsItem.title}</b></span></a>{/if}
       <div class="label">{t("req_label")}</div>
       <a class="req" href={site.cfg.requestAccount} target="_blank" rel="noopener"><Icon name="file" /><span><b>{t("req_account")}</b></span><Icon name="external" size={14} /></a>
       <a class="req" href={site.cfg.requestMore} target="_blank" rel="noopener"><Icon name="disk" /><span><b>{t("req_more")}</b></span><Icon name="external" size={14} /></a>
@@ -133,8 +137,8 @@
   .req { display: flex; align-items: center; gap: 0.6rem; margin: 0.4rem 0; padding: 0.6rem 0.8rem; border-radius: 10px; background: var(--accent); color: #fff; text-decoration: none; font-size: 0.9rem; box-shadow: var(--shadow); }
   .req span { flex: 1; line-height: 1.3; }
   .req:hover { background: var(--accent-strong); }
-  .req.ai { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); box-shadow: none; }
-  .req.ai:hover, .req.ai.on { background: var(--accent); color: #fff; }
+  .req.ai, .req.lab { background: var(--surface); color: var(--accent); border: 1px solid var(--accent); box-shadow: none; }
+  .req.ai:hover, .req.ai.on, .req.lab:hover, .req.lab.on { background: var(--accent); color: #fff; }
   :root[data-theme="dark"] .req:hover { background: #3a66cc; }
   .advisor { margin: 0.5rem 0.3rem 0; font-size: 0.78rem; line-height: 1.55; color: var(--gold-text); background: var(--gold-soft); border-radius: 8px; padding: 0.5rem 0.65rem; }
   .chip-link { display: flex; align-items: center; gap: 0.6rem; margin: 0.4rem 0; padding: 0.5rem 0.8rem; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); text-decoration: none; font-size: 0.88rem; line-height: 1.3; }

@@ -3,6 +3,8 @@ export const HOME = {
   th: {
     eyebrow: "คู่มือการใช้งานระบบคำนวณประสิทธิภาพสูง · มหาวิทยาลัยขอนแก่น",
     lead: "อ่านแล้วลองทำตามได้ทันที ทุกหน้ามีตัวอย่างที่คัดลอกไปรันได้",
+    labs_h: "แบบทดสอบ (Lab) ทั้งหมด",
+    labs_d: "ลองทำจริงทีละข้อ มีผลลัพธ์ให้เทียบ ปลอดภัยต่อระบบ",
     steps_h: "เริ่มต้นใน 3 ขั้นตอน",
     steps: [
       { t: "ขอบัญชีผู้ใช้", d: "กรอกแบบฟอร์มขอใช้บริการ หากยื่นเองไม่ได้ ให้อาจารย์ที่ปรึกษายื่นแทน", form: "account", link: "ไปที่แบบฟอร์ม" },
@@ -172,6 +174,8 @@ export const HOME = {
   en: {
     eyebrow: "High-performance computing user guide · Khon Kaen University",
     lead: "Read, then try: every page has examples you can copy and run.",
+    labs_h: "All hands-on labs",
+    labs_d: "Try them step by step, with the expected result to compare. Safe for the cluster",
     steps_h: "Start in 3 steps",
     steps: [
       { t: "Get an account", d: "Fill in the service request form. If you cannot submit it yourself, ask your academic advisor to do it for you.", form: "account", link: "Go to the form" },

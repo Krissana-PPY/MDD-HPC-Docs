@@ -118,6 +118,13 @@ for (const path of ['/software/installed', '/software/modules']) {
   if (lost.length) bad(`${lang}: ${path} links to missing headings: ${lost.join(', ')}`);
 }
 await page.screenshot({ path: `/shots/${lang}-catalog.png`, fullPage: true });
+// the labs page: a plain link at the top of the side menu and a banner on the home page
+await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+if (!(await page.$('aside .req.lab'))) bad(`${lang}: no labs link in the side menu`);
+if (!(await page.$('a.labs-banner'))) bad(`${lang}: no labs banner on the home page`);
+await page.click('a.labs-banner');
+await page.waitForSelector('article h2');
+if (!page.url().endsWith('/labs')) bad(`${lang}: the labs banner does not open /labs`);
 // the ready-made AI prompt: linked under the request links, one copy button, and it holds nothing private
 await page.goto(BASE + '/', { waitUntil: 'networkidle' });
 if (!(await page.$('aside .req.ai'))) bad(`${lang}: no AI prompt link under the request links`);

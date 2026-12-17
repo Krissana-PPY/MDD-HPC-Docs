@@ -27,6 +27,8 @@
     <p class="advisor"><Icon name="key" size={16} /> {h.advisor}</p>
   </section>
 
+  <a class="labs-banner" href="/labs"><Icon name="rocket" size={26} /><span><b>{h.labs_h}</b><small>{h.labs_d}</small></span><Icon name="right" size={16} /></a>
+
   <h2 class="sec first"><Icon name="rocket" size={20} /> {h.steps_h}</h2>
   <ol class="steps">
     {#each h.steps as s, i (s.t)}
@@ -120,6 +122,11 @@
   .hero .advisor :global(svg) { margin-top: 4px; }
 
   .sec.first { margin-top: 2rem; }
+  .labs-banner { display: flex; align-items: center; gap: 0.9rem; margin: 1.2rem 0 0; padding: 0.9rem 1.1rem; border: 1px solid var(--accent); border-radius: 12px; background: var(--surface); color: var(--accent); text-decoration: none; }
+  .labs-banner span { flex: 1; display: flex; flex-direction: column; }
+  .labs-banner small { color: var(--muted, inherit); font-size: 0.85rem; }
+  .labs-banner:hover { background: var(--accent); color: #fff; }
+  .labs-banner:hover small { color: #fff; }
   .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
   .step { display: flex; flex-direction: column; gap: 0.45rem; padding: 1.2rem; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); }
   .step .num { width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 800; }

@@ -44,11 +44,13 @@
       { "slug": "data/filezilla", "icon": "folder" },
       { "slug": "data/mobaxterm", "icon": "terminal" }
     ] },
+    { "label": "แบบทดสอบ (Lab)", "label_en": "Labs", "icon": "rocket", "items": [
+      { "slug": "labs", "icon": "rocket" }
+    ] },
     { "label": "ใช้ร่วมกับ AI", "label_en": "Use with AI", "icon": "wand", "items": [
       { "slug": "ai/prompt", "icon": "wand" }
     ] },
     { "label": "ขอความช่วยเหลือ", "label_en": "Help", "icon": "help", "items": [
-      { "slug": "help/labs", "icon": "rocket" },
       { "slug": "help/troubleshooting", "icon": "help" },
       { "slug": "help/cheatsheet", "icon": "list" },
       { "slug": "help/glossary", "icon": "book" },
