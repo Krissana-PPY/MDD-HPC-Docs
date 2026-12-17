@@ -122,6 +122,7 @@ await page.screenshot({ path: `/shots/${lang}-catalog.png`, fullPage: true });
 await page.goto(BASE + '/', { waitUntil: 'networkidle' });
 if (!(await page.$('aside .req.lab'))) bad(`${lang}: no labs link in the side menu`);
 if (!(await page.$('a.labs-banner'))) bad(`${lang}: no labs banner on the home page`);
+if (!(await page.isVisible('aside .pinned a[href="/help/troubleshooting"]'))) bad(`${lang}: the help links are not visible under the labs link`);
 await page.click('a.labs-banner');
 await page.waitForSelector('article h2');
 if (!page.url().endsWith('/labs')) bad(`${lang}: the labs banner does not open /labs`);

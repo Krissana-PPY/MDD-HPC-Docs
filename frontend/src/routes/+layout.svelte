@@ -18,7 +18,8 @@
   const itemOf = (slug) => site.nav.flatMap((g) => g.items).find((it) => it.slug === slug);
   const aiItem = $derived(itemOf(AI));
   const labsItem = $derived(itemOf(LABS));
-  const groups = $derived(site.nav.filter((g) => !g.items.some((it) => it.slug === AI || it.slug === LABS)));
+  const helpGroup = $derived(site.nav.find((g) => g.items.some((it) => it.slug === "help/troubleshooting"))); // always open, right under the labs link
+  const groups = $derived(site.nav.filter((g) => g !== helpGroup && !g.items.some((it) => it.slug === AI || it.slug === LABS)));
 
   const active = $derived(page.url.pathname.replace(/^\//, "").replace(/\/$/, ""));
 
@@ -70,6 +71,16 @@
   <aside class="side" class:open={ui.drawer} aria-label={t("menu")}>
     {#if site.cfg}
       {#if labsItem}<a class="req lab" href={"/" + LABS} class:on={active === LABS}><Icon name="rocket" /><span><b>{labsItem.title}</b></span></a>{/if}
+      {#if helpGroup}
+        <div class="group pinned" aria-label={helpGroup.label}>
+          <div class="group-head"><Icon name={helpGroup.icon} /><span>{helpGroup.label}</span></div>
+          <ul>
+            {#each helpGroup.items as it (it.slug)}
+              <li><a href={"/" + it.slug} class:on={active === it.slug} aria-current={active === it.slug ? "page" : undefined}>{it.title}</a></li>
+            {/each}
+          </ul>
+        </div>
+      {/if}
       <div class="label">{t("req_label")}</div>
       <a class="req" href={site.cfg.requestAccount} target="_blank" rel="noopener"><Icon name="file" /><span><b>{t("req_account")}</b></span><Icon name="external" size={14} /></a>
       <a class="req" href={site.cfg.requestMore} target="_blank" rel="noopener"><Icon name="disk" /><span><b>{t("req_more")}</b></span><Icon name="external" size={14} /></a>
@@ -148,6 +159,7 @@
   nav { margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 0.6rem; }
   .group { margin: 0.2rem 0; }
   .group-head { width: 100%; display: flex; align-items: center; gap: 0.6rem; background: none; border: 0; padding: 0.55rem 0.6rem; border-radius: 8px; color: var(--text); font-weight: 600; font-size: 0.92rem; cursor: pointer; text-align: left; }
+  .pinned .group-head { cursor: default; }
   .group-head:hover { background: var(--surface-2); }
   .group-head span:nth-child(2) { flex: 1; }
   .caret { transition: transform 0.15s; transform: rotate(90deg); color: var(--muted); display: grid; }
