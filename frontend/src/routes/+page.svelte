@@ -34,7 +34,7 @@
         <span class="num">{i + 1}</span>
         <b>{s.t}</b>
         <p>{s.d}</p>
-        {#if s.cmd}<code class="cmd">{s.cmd}{#if s.cmd.endsWith("@")}{site.cfg?.sshHost ?? "odt-hpc-cn.kku.ac.th"}{/if}</code>{/if}
+        {#if s.cmd}<code class="cmd">{s.cmd}{#if s.cmd.endsWith("@")}{site.cfg?.sshHost ?? "login.example.org"}{/if}</code>{/if}
         {#if s.form}
           {#if site.cfg}<a class="go" href={site.cfg.requestAccount} target="_blank" rel="noopener">{s.link} <Icon name="external" size={14} /></a>{/if}
         {:else}

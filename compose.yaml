@@ -6,8 +6,8 @@ services:
       context: .
       dockerfile: backend/Dockerfile
     environment:
-      SSH_HOST: ${SSH_HOST:-odt-hpc-cn.kku.ac.th}
-      PORTAL_URL: ${PORTAL_URL:-https://mdd-hpc.kku.ac.th}
+      SSH_HOST: ${SSH_HOST:-login.example.org}
+      PORTAL_URL: ${PORTAL_URL:-https://portal.example.org}
       RSTUDIO_URL: ${RSTUDIO_URL:-https://rstudio.example.org}
     read_only: true
     cap_drop: [ALL]
